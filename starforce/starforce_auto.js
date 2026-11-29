@@ -296,6 +296,11 @@ $(function() {
                         <td>${s.sk_cost.toNumber()}</td>
                     ` : ""
                 }
+                ${
+                    Item.idata.mapae ? `
+                        <td>${(s.mf_cost || 0).toNumber()}</td>
+                    ` : ""
+                }
             </tr>
         `;
 
@@ -331,6 +336,11 @@ $(function() {
                         ${
                             Item.idata.shadowknight ? `
                                 <th title="Shadowknight Coins" style="width:2%">Total SK Coins</th>
+                            ` : ""
+                        }
+                        ${
+                            Item.idata.mapae ? `
+                                <th title="Mapae Fragments" style="width:2%">Total Mapae Fragments</th>
                             ` : ""
                         }
                     </tr>
@@ -528,6 +538,11 @@ $(function() {
                                 <td>${_tl.sk_cost.toNumber()}</td>
                             ` : ""
                         }
+                        ${
+                            Item.idata.mapae ? `
+                                <td>${(_tl.mf_cost || 0).toNumber()}</td>
+                            ` : ""
+                        }
                         <td>${_tl.sf_cost_discount["0.03"].toNumber()}</td>
                         <td>${_tl.sf_cost_discount["0.05"].toNumber()}</td>
                         <td>${_tl.sf_cost_discount["0.1"].toNumber()}</td>
@@ -597,6 +612,11 @@ $(function() {
                             ${
                                 Item.idata.shadowknight ? `
                                     <th title="Shadowknight Coins">SK Coins</th>
+                                ` : ""
+                            }
+                            ${
+                                Item.idata.mapae ? `
+                                    <th title="Mapae Fragments">Mapae Fragments</th>
                                 ` : ""
                             }
                             <th>Cost, Silver MVP</th>

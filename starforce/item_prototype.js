@@ -36,8 +36,23 @@ item.prototype.cache = {
         prn_map: [],
         star: 0,
         result: "",
-        sk_cost: 0
+        sk_cost: 0,
+        mf_cost: 0
     }
+};
+
+/* starforce rates for this item. the inspector's mapae uses its own rate table */
+item.prototype.get_star_rate = function(star, boom_reduction = 0, enhance_level = 1) {
+    if (this.idata.mapae) {
+        return mapae_success_rate(star, boom_reduction, enhance_level);
+    }
+
+    return star_success_rate(star, this.idata.superior, boom_reduction, enhance_level);
+};
+
+/* the rate/cost caches are shared by every item, so items with their own rates need their own cache key */
+item.prototype.sf_cache_tag = function() {
+    return this.idata.mapae ? "_mapae" : "";
 };
 
 item.prototype.clear_sf_history = function() {
@@ -73,7 +88,7 @@ item.prototype.set_item_level = function(star = 0) {
     for (let i = 0; i < star; ++i) {
         let sf = this.check_cache(()=>{
             return equip_gain(this.idata);
-        }, "eg", "_" + this.idata.effective_level + i + this.idata.superior);
+        }, "eg", "_" + this.idata.effective_level + i + this.idata.superior + this.sf_cache_tag());
 
         sf_data.push(sf);
         this.idata.meta.stars += 1;
@@ -147,8 +162,8 @@ item.prototype.starforce_result = function(starcatch = false) {
     let enhance_level = this.get_enhance_level(current_star);
 
     let [sr_catch, sr_catch_meta] = this.check_cache(()=>{
-        return star_success_rate(current_star, this.idata.superior, boom_reduction, enhance_level);
-    }, "sr", `_${level}${current_star}_${this.idata.superior}_${boom_reduction}_${enhance_level}`);
+        return this.get_star_rate(current_star, boom_reduction, enhance_level);
+    }, "sr", `_${level}${current_star}_${this.idata.superior}_${boom_reduction}_${enhance_level}${this.sf_cache_tag()}`);
 
     let prn_map = {};
     let r_type = +get_random_result(sr_catch, (a) => { prn_map = a; }, (a) => { pval = a; });
@@ -209,7 +224,7 @@ item.prototype.update_star = function(type = 0, o = {}) {
     if (type === 0) {
         let stat_add = this.check_cache(()=>{
             return equip_gain(this.idata);
-        }, "eg", `_${level}${current_star}_${this.idata.superior}`);
+        }, "eg", `_${level}${current_star}_${this.idata.superior}${this.sf_cache_tag()}`);
         this.idata.boosts.sf_data.push(stat_add);
         this.idata.meta.stars += 1;
 
@@ -220,7 +235,7 @@ item.prototype.update_star = function(type = 0, o = {}) {
 
     //destroy
     } else if (type === 2) {
-        let d_star = boom_starting_star(this.idata.superior, current_star);
+        let d_star = this.idata.mapae ? mapae_boom_star(current_star) : boom_starting_star(this.idata.superior, current_star);
         this.set_item_level(d_star);
         this.idata.meta.stars = d_star;
     }
@@ -263,7 +278,8 @@ item.prototype.complete_starforce_result_log = function(current_star, level) {
         let cache_name_lvl_star = `_${level}${current_star}_${this.idata.superior}`;
         let sc_type = star_cost_type(this.idata.type);
         let enhance_level = this.get_enhance_level(current_star);
-        let this_star_cost_prev = this.check_cache(() => star_cost(level, current_star, this.idata.meta.starforce_type, this.idata.superior, sc_type, enhance_level), "sc", `${cache_name_lvl_star}_${this.idata.meta.starforce_type}_${sc_type}_${enhance_level}`);
+        /* the inspector's mapae costs mapae fragments, not mesos */
+        let this_star_cost_prev = this.idata.mapae ? 0 : this.check_cache(() => star_cost(level, current_star, this.idata.meta.starforce_type, this.idata.superior, sc_type, enhance_level), "sc", `${cache_name_lvl_star}_${this.idata.meta.starforce_type}_${sc_type}_${enhance_level}`);
         let this_star_cost_prev_effective = this_star_cost_prev * safeguard_multiplier;
         let cost_chart = this.log_starforce_cost(is_safeguardable && is_safeguard, this_star_cost_prev, this_star_cost_prev_effective, current_star);
 
@@ -272,6 +288,7 @@ item.prototype.complete_starforce_result_log = function(current_star, level) {
         sf_log.star_cost_discount = cost_chart;
         sf_log.star_cost = this_star_cost_prev * safeguard_multiplier;
         sf_log.sk_coin_cost = this.idata.shadowknight ? shadowknight_coin_cost(current_star) : 0;
+        sf_log.mf_coin_cost = this.idata.mapae ? mapae_fragment_cost(current_star, enhance_level, safeguard_multiplier) : 0;
 
         /*
             If this is the first entry in the sf_meta_data, initialize it with the current values.
@@ -281,11 +298,13 @@ item.prototype.complete_starforce_result_log = function(current_star, level) {
             sf_log.sf_cost = this_star_cost_prev * safeguard_multiplier;
             sf_log.sf_cost_discount = cost_chart;
             sf_log.sk_cost = sf_log.sk_coin_cost;
+            sf_log.mf_cost = sf_log.mf_coin_cost;
         } else {
             let prev_item = this.idata.meta.sf_meta_data[0];
             let prev_sf_cost_discount = { ...prev_item.sf_cost_discount };
             sf_log.sf_cost = prev_item.sf_cost + (this_star_cost_prev * safeguard_multiplier);
             sf_log.sk_cost = prev_item.sk_cost + sf_log.sk_coin_cost;
+            sf_log.mf_cost = (prev_item.mf_cost || 0) + sf_log.mf_coin_cost;
 
             for (let i in cost_chart) {
                 prev_sf_cost_discount[i] += cost_chart[i];
@@ -1114,15 +1133,16 @@ item.prototype.redraw_sf = function() {
     //total stats from all sources: flames, scrolls, and stars
     let nstats = this.check_cache(()=>{
         return equip_gain(this.idata);
-    }, "eg", cache_name_lvl_star);
+    }, "eg", cache_name_lvl_star + this.sf_cache_tag());
 
     let [srate, srate_meta] = this.check_cache(()=>{
-        return star_success_rate(this_star, this.idata.superior, boom_reduction, enhance_level);
-    }, "sr", cache_name_lvl_star + "_" + enhance_level);
+        return this.get_star_rate(this_star, boom_reduction, enhance_level);
+    }, "sr", cache_name_lvl_star + "_" + enhance_level + this.sf_cache_tag());
 
     let sc_type = star_cost_type(this.idata.type);
 
-    let this_star_cost = this.check_cache(()=>{
+    /* the inspector's mapae costs mapae fragments, not mesos */
+    let this_star_cost = this.idata.mapae ? 0 : this.check_cache(()=>{
         return star_cost(level, this_star, this.idata.meta.starforce_type, this.idata.superior, sc_type, enhance_level);
     }, "sc", cache_name_lvl_star + "_" + this.idata.meta.starforce_type + "_" + sc_type + "_" + enhance_level);
 
@@ -1340,6 +1360,12 @@ item.prototype.redraw_sf = function() {
     if (this.idata.shadowknight) {
         let sk = shadowknight_coin_cost(this_star);
         current_shadowknight.html(sk);
+    }
+
+    //display mapae fragment cost if relevant (main window and the confirm popup)
+    if (this.idata.mapae) {
+        let mf = mapae_fragment_cost(this_star, enhance_level, safeguard_multiplier);
+        $(".sf-data-mapae").html(mf.toNumber());
     }
    
     this.idata.meta.sf_log_item = {};

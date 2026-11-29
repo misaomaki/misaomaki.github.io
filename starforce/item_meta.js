@@ -210,6 +210,7 @@ let items_other_data = {
     flavor: "", //flavor text in white at the bottom
     custom_flavor: "", /* custom flavor/skill text. does not trigger if skill or flavor are added. can take HTML */
     shadowknight: false, //use shadowknight coins
+    mapae: false, //inspector's mapae: uses its own starforce rates and mapae fragments instead of mesos
     exceptional_applied: 0, /* number of times exceptional has been applied. 0 means not applied */
     meta: {
             final_stats: {}, /* keep track of the final calculated stats from the drawn tooltip. mostly used for chaos scrolls */

@@ -455,6 +455,9 @@ $(function() {
                         sfmain.removeClass("masteria");
                     }
 
+                    /* inspector's mapae uses mapae fragments instead of mesos */
+                    sfmain.add(".sfp-main-border").toggleClass("mapae", !!Item.idata.mapae);
+
                     document.title = "Sim: " + Item.idata.name;
                     $("#favicon").attr("href", Item.idata.meta.img_name);
 

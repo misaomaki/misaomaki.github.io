@@ -7521,7 +7521,7 @@ var items_store = {
                 "luk": 200,
                 "watt": 400
             }
-        }
+        },
     },
     heart: {
         lidium_heart: {
@@ -22298,4 +22298,49 @@ var items_store = {
             }
         },
     }
-}
+};
+
+items_store["quanah"] = {
+    /*
+        Quanah item. uses its own starforce rates (mapae_success_rate) and Mapae Fragments instead of mesos.
+    */
+    "inspectors_mapae": {
+        "name": "Inspector's Mapae",
+        "level": 160,
+        "class": "armor",
+        "type": "badge",
+        "speed": "",
+        "job": ["beginner", "warrior", "magician", "bowman", "thief", "pirate"],
+        "mstat": "",
+        "pstat": ["str", "dex", "int", "luk"],
+        "att_type": "att",
+        "flame_type": 0,
+        "bstat": {
+            "str": 10,
+            "dex": 10,
+            "int": 10,
+            "luk": 10,
+            "watt": 10,
+            "matt": 10
+        },
+        "req": {
+            "str": 0,
+            "dex": 0,
+            "int": 0,
+            "luk": 0
+        },
+        "img": "item-inspectorsmapae",
+        "img_type": "png",
+        "upgrades": 3,
+        "hammers_added": 0,
+        "starforce": true,
+        "enhanceable": true,
+        "scrollable": true,
+        "mapae": true,
+        "stars": 22,
+        "override_meta": {
+            "starforce_gains_att": true,
+            "max_stars": 22
+        }
+    }
+};

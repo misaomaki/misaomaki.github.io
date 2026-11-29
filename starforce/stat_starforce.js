@@ -275,6 +275,7 @@ $(function() {
             [GLOBAL.starforce_enums.SC_FAIL.toString()]: "Fails (Star Catch)",
             "cost": "Cost",
             "sk_cost": "Shadowknight Coins",
+            "mf_cost": "Mapae Fragments",
             "tot_safeguards": "Total Safeguards",
             "safeguards": "Safeguards",
             "tot_booms": "Total Booms",
@@ -293,6 +294,7 @@ $(function() {
             GLOBAL.starforce_enums.SC_FAIL + "",
             "cost",
             "sk_cost",
+            "mf_cost",
             "tot_safeguards",
             "safeguards",
             "tot_booms",
@@ -328,6 +330,14 @@ $(function() {
         if (!Item.idata.shadowknight) {
             delete key_label["sk_cost"];
             key_order = key_order.filter(e => e !== "sk_cost");
+        }
+
+        /* inspector's mapae uses mapae fragments, so drop the meso rows. otherwise drop the fragment row */
+        if (Item.idata.mapae) {
+            key_order = key_order.filter(e => !["cost", "min_cost", "max_cost"].includes(e) && !e.startsWith("cost_under"));
+        } else {
+            delete key_label["mf_cost"];
+            key_order = key_order.filter(e => e !== "mf_cost");
         }
 
         _this.addClass("hidden");

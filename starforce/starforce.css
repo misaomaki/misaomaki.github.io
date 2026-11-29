@@ -572,6 +572,45 @@ body, html {
     left: 18px;
 }
 
+/* inspector's mapae: mapae fragments replace mesos. covers the "REQUIRED MESOS:" text baked into the background */
+.sf-main-mapae-label,
+.sf-main-mapae-amount,
+.sfp-cost-mapae {
+    display: none;
+}
+
+.mapae .sf-main-mapae-label {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: -164px;
+    top: -6px;
+    width: 158px;
+    height: 21px;
+    background: #3b3030;
+    color: #dddddd;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.sf-mapae-icon {
+    display: inline-block;
+    width: 14px;
+    height: 16px;
+    margin: 0 5px 0 2px;
+    background: url(../assets/starforce/mapae_fragment.png) no-repeat center / contain;
+}
+
+.mapae .sf-main-mapae-amount,
+.mapae .sfp-cost-mapae {
+    display: inline;
+}
+
+.mapae .sf-main-mesos-amount,
+.mapae .sfp-cost-meso {
+    display: none;
+}
+
 /* enhancement mode ui: adds a row under star catching and safeguard, pushing the mesos row and buttons down 27px */
 .sf-main-border.sf-has-enhance-mode {
     background-image: url(../assets/starforce/enchantUI.main.backgrnd_enhance.png);

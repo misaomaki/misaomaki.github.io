@@ -334,6 +334,92 @@ var shadowknight_coin_cost = function(star) {
 }
 
 /*
+    Inspector's Mapae (Quanah)
+    uses its own rate table and Mapae Fragments instead of mesos. max 22 stars.
+    source: https://masonym.dev/quanah/calculators?section=starforce&sfi=mapae
+
+    star: [success, destroy]. rates are before star catching. the remainder is maintain (no drops)
+*/
+var mapae_max_stars = 22;
+var mapae_rates = {
+    0:  [0.95, 0],
+    1:  [0.9, 0],
+    2:  [0.85, 0],
+    3:  [0.85, 0],
+    4:  [0.8, 0],
+    5:  [0.75, 0],
+    6:  [0.7, 0],
+    7:  [0.65, 0],
+    8:  [0.6, 0],
+    9:  [0.55, 0],
+    10: [0.5, 0],
+    11: [0.45, 0],
+    12: [0.4, 0],
+    13: [0.35, 0],
+    14: [0.3, 0],
+    15: [0.3, 0.021],
+    16: [0.3, 0.021],
+    17: [0.15, 0.068],
+    18: [0.15, 0.068],
+    19: [0.15, 0.085],
+    20: [0.3, 0.105],
+    21: [0.15, 0.1275]
+};
+
+var mapae_success_rate = function(star, boom_reduction = 0, enhance_level = 1) {
+    let starcatch_rate = 0.045; //starcatch assumption, same as star_success_rate
+    let [success_rate, destroy_rate] = mapae_rates[star] || [0, 0];
+
+    /* enhancement mode levels 2-4 replace the standard rates between 15-21 stars */
+    let enhance_mode = star_enhance_modes[star] && star_enhance_modes[star][enhance_level];
+    if (enhance_mode) {
+        success_rate = enhance_mode[0];
+        destroy_rate = enhance_mode[1];
+    }
+
+    let sc_rate = success_rate * starcatch_rate;
+    let real_destroy_rate = destroy_rate;
+
+    if (boom_reduction && star <= 21) {
+        destroy_rate = +(destroy_rate * (1 - boom_reduction)).toFixed(4);
+    }
+
+    let fail_rate = +(1 - success_rate - destroy_rate).toFixed(4);
+
+    return [{
+        [GLOBAL.starforce_enums.SUCCESS]: success_rate,
+        [GLOBAL.starforce_enums.FAIL]: fail_rate - sc_rate,
+        [GLOBAL.starforce_enums.DESTROY]: destroy_rate,
+        [GLOBAL.starforce_enums.SC_SUCCESS]: sc_rate
+    }, {
+        real_destroy_rate: real_destroy_rate
+    }];
+};
+
+/*
+    Mapae Fragment cost per attempt. the Mapae is fixed at level 160.
+    0-14 stars: 1 / 2 / 3 per 5 stars. 15+ stars: round(160^3 * (star + 1)^2.7 / 2e9)
+    enhancement mode and safeguard multiply the cost, rounded down
+*/
+var mapae_fragment_cost = function(star, enhance_level = 1, multiplier = 1) {
+    let cost = star < 15 ? Math.floor(star / 5) + 1 : Math.round((160 ** 3) * (star + 1) ** 2.7 / 2e9);
+
+    let enhance_mode = star_enhance_modes[star] && star_enhance_modes[star][enhance_level];
+    if (enhance_mode) {
+        multiplier *= enhance_mode[2];
+    }
+
+    return Math.floor(cost * multiplier);
+};
+
+/* a destroyed Mapae is restored (100 Quanah Crystals) at a star based on where it boomed */
+var mapae_boom_star = function(star) {
+    if (star >= 21) return 17;
+    if (star === 20) return 15;
+    return 12;
+};
+
+/*
     get the "tier" for starforcing to apply the appropriate stats
     lower tiers give lower stat gains
 */
@@ -555,6 +641,17 @@ var equip_gain = function(item) {
         add.def_p += 0.05;
     }
 
+    /*
+        inspector's mapae has no base DEF, but gains a flat +2 DEF per star from 10 stars onward (no DEF for 1-9 stars).
+        matches in-game: 19 stars = 20 DEF, 22 stars = 26 DEF
+    */
+    if (item.mapae) {
+        add.def_p = 0;
+        if (star >= 9) {
+            add.def += 2;
+        }
+    }
+
     let hp = 0;
     let mp = 0;
     if (star < 16 && !["gloves", "shoes"].includes(item.type)) {
@@ -737,7 +834,8 @@ let analyze_starforce = function(d) {
                 "0.05": 0,
                 "0.05,0.3": 0
             },
-            sk_cost: 0
+            sk_cost: 0,
+            mf_cost: 0
         }, //global stats from all items
         i: [] //boomed items get their own stats here
     };
@@ -768,7 +866,8 @@ let analyze_starforce = function(d) {
             "0.05": 0,
             "0.05,0.3": 0
         },
-        sk_cost: 0
+        sk_cost: 0,
+        mf_cost: 0
     };
 
     //init boom count for each level to 0
@@ -807,6 +906,10 @@ let analyze_starforce = function(d) {
         /* shadowknight coin cost, if relevant */
         sd.sk_cost += _d.sk_coin_cost;
         s.g.sk_cost += _d.sk_coin_cost;
+
+        /* mapae fragment cost, if relevant */
+        sd.mf_cost += _d.mf_coin_cost || 0;
+        s.g.mf_cost += _d.mf_coin_cost || 0;
 
         for (let j in _d.sf_cost_discount) {
             sd.cost[j] += _d.star_cost_discount[j];
