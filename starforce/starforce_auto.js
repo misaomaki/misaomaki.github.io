@@ -424,6 +424,11 @@ $(function() {
                         j2 = GLOBAL.starforce_enums.SUCCESS;
                     }
 
+                    //safeguarded booms use the destroy color
+                    if (+j2 === GLOBAL.starforce_enums.FAIL_SAFEGUARD) {
+                        j2 = GLOBAL.starforce_enums.DESTROY;
+                    }
+
                     let row_selected = _tl.prn >= map[0] && _tl.prn < map[1];
 
                     let j_label = GLOBAL.starforce_labels[j];

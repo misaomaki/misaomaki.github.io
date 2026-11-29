@@ -1234,7 +1234,7 @@ item.prototype.redraw_sf = function() {
                     Success Chance: ${(srate[GLOBAL.starforce_enums.SUCCESS] * 100).toFixed(1)}% <br>
                     <span style="transform: scale(0.95,1);display: inline-block;margin-left: -3px;">Failure (${is_droppable ? "Drop" : "Keep"}) Chance:</span> 
                     <span style="display:inline-block;margin-left: -5px;">
-                        ${((srate[GLOBAL.starforce_enums.FAIL] + srate[GLOBAL.starforce_enums.SC_SUCCESS] + (is_event_droppable ? srate[GLOBAL.starforce_enums.DESTROY] : 0)) * 100).toFixed(1)}%
+                        ${((srate[GLOBAL.starforce_enums.FAIL] + srate[GLOBAL.starforce_enums.SC_SUCCESS] + (srate[GLOBAL.starforce_enums.FAIL_SAFEGUARD] || 0) + (is_event_droppable ? srate[GLOBAL.starforce_enums.DESTROY] : 0)) * 100).toFixed(1)}%
                     </span> <br>
                     ${
                         !is_event_droppable && srate[GLOBAL.starforce_enums.DESTROY] !== 0 ?

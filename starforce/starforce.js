@@ -10,6 +10,9 @@
         17-18: 8% / 5% / 2% / 0%
         19:    10% / 7% / 4% / 0%
         20-21: 15% / 10% / 5% / 0%
+
+    when a level 2-4 attempt would have boomed at level 1 but the level protected it, the result is
+    logged as a safeguard (FAIL_SAFEGUARD), like the real safeguard. see star_enhance_rates
 */
 var star_enhance_modes = {
     15: {2: [0.3, 0.014, 1.5], 3: [0.3, 0.007, 2.5]},
@@ -41,6 +44,30 @@ var star_enhance_level = function(star, level = 1, superior = false, safeguard =
     }
 
     return level;
+};
+
+/*
+    apply enhancement mode levels 2-4 to the level 1 rates at this star.
+    returns [success, destroy, safeguarded].
+
+    safeguarded is the chance that the attempt would have boomed at level 1, but the enhancement level protected it.
+    the boom chance is a set share of the non-success chance at each level, so this is
+    (level 1 share - this level's share) x this level's non-success chance.
+    it comes out of the fail chance, so the success and boom chances don't change.
+    ex: 18 stars level 4. level 1 share is 8%, level 4 share is 0%, so 8% x 92% = 7.36% of attempts are safeguarded
+*/
+var star_enhance_rates = function(star, enhance_level, success_rate, destroy_rate) {
+    let enhance_mode = star_enhance_modes[star] && star_enhance_modes[star][enhance_level];
+
+    if (!enhance_mode || success_rate >= 1) {
+        return [success_rate, destroy_rate, 0];
+    }
+
+    let [enhance_success, enhance_destroy] = enhance_mode;
+    let level1_share = destroy_rate / (1 - success_rate);
+    let safeguarded = +Math.max(0, level1_share * (1 - enhance_success) - enhance_destroy).toFixed(6);
+
+    return [enhance_success, enhance_destroy, safeguarded];
 };
 
 //current rates for 30 star
@@ -161,12 +188,9 @@ var star_success_rate = function(star, superior = false, boom_reduction = 0, enh
         destroy_rate = 0.198;
     }
 
-    /* enhancement mode levels 2-4 replace the standard rates between 15-21 stars */
-    let enhance_mode = star_enhance_modes[star] && star_enhance_modes[star][enhance_level];
-    if (enhance_mode) {
-        success_rate = enhance_mode[0];
-        destroy_rate = enhance_mode[1];
-    }
+    /* enhancement mode levels 2-4 replace the standard rates between 15-21 stars, and safeguard the booms they prevent */
+    let safeguard_rate = 0;
+    [success_rate, destroy_rate, safeguard_rate] = star_enhance_rates(star, enhance_level, success_rate, destroy_rate);
 
     success_rate = success_rate === 0 ? +(base_success_rate - sdiff).toFixed(2) : success_rate;
     sc_rate = success_rate * starcatch_rate; //starcatch assumption
@@ -174,19 +198,26 @@ var star_success_rate = function(star, superior = false, boom_reduction = 0, enh
 
 
     /* apply boom reduction if present, it is mulitplicative, so take it from the boom and add it to the fail rate */
-    /* only for 21 star and below */
+    /* only for 21 star and below. the safeguarded booms are reduced the same way */
     if (boom_reduction && star <= 21) {
         destroy_rate = +(destroy_rate * (1 - boom_reduction)).toFixed(4);
+        safeguard_rate = +(safeguard_rate * (1 - boom_reduction)).toFixed(6);
     }
 
-    fail_rate = +(base_success_rate - success_rate - destroy_rate).toFixed(4);
+    fail_rate = +(base_success_rate - success_rate - destroy_rate - safeguard_rate).toFixed(6);
 
-    return [{
+    let rates = {
         [GLOBAL.starforce_enums.SUCCESS]: success_rate,
         [GLOBAL.starforce_enums.FAIL]: fail_rate - sc_rate,
         [GLOBAL.starforce_enums.DESTROY]: destroy_rate,
         [GLOBAL.starforce_enums.SC_SUCCESS]: sc_rate
-    }, {
+    };
+
+    if (safeguard_rate > 0) {
+        rates[GLOBAL.starforce_enums.FAIL_SAFEGUARD] = safeguard_rate;
+    }
+
+    return [rates, {
         real_destroy_rate: real_destroy_rate
     }];
 };
@@ -370,28 +401,32 @@ var mapae_success_rate = function(star, boom_reduction = 0, enhance_level = 1) {
     let starcatch_rate = 0.045; //starcatch assumption, same as star_success_rate
     let [success_rate, destroy_rate] = mapae_rates[star] || [0, 0];
 
-    /* enhancement mode levels 2-4 replace the standard rates between 15-21 stars */
-    let enhance_mode = star_enhance_modes[star] && star_enhance_modes[star][enhance_level];
-    if (enhance_mode) {
-        success_rate = enhance_mode[0];
-        destroy_rate = enhance_mode[1];
-    }
+    /* enhancement mode levels 2-4 replace the standard rates between 15-21 stars, and safeguard the booms they prevent */
+    let safeguard_rate = 0;
+    [success_rate, destroy_rate, safeguard_rate] = star_enhance_rates(star, enhance_level, success_rate, destroy_rate);
 
     let sc_rate = success_rate * starcatch_rate;
     let real_destroy_rate = destroy_rate;
 
     if (boom_reduction && star <= 21) {
         destroy_rate = +(destroy_rate * (1 - boom_reduction)).toFixed(4);
+        safeguard_rate = +(safeguard_rate * (1 - boom_reduction)).toFixed(6);
     }
 
-    let fail_rate = +(1 - success_rate - destroy_rate).toFixed(4);
+    let fail_rate = +(1 - success_rate - destroy_rate - safeguard_rate).toFixed(6);
 
-    return [{
+    let rates = {
         [GLOBAL.starforce_enums.SUCCESS]: success_rate,
         [GLOBAL.starforce_enums.FAIL]: fail_rate - sc_rate,
         [GLOBAL.starforce_enums.DESTROY]: destroy_rate,
         [GLOBAL.starforce_enums.SC_SUCCESS]: sc_rate
-    }, {
+    };
+
+    if (safeguard_rate > 0) {
+        rates[GLOBAL.starforce_enums.FAIL_SAFEGUARD] = safeguard_rate;
+    }
+
+    return [rates, {
         real_destroy_rate: real_destroy_rate
     }];
 };
@@ -870,10 +905,10 @@ let analyze_starforce = function(d) {
         mf_cost: 0
     };
 
-    //init boom count for each level to 0
+    //init boom count for each level to 0. safeguards can happen at safeguard stars and enhancement mode stars
     for (let i = GLOBAL.starforce.safeguard_stars.min; i <= GLOBAL.starforce.max_stars; ++i) {
         s.g.booms["b" + i] = 0;
-        if (i < GLOBAL.starforce.safeguard_stars.max) {
+        if (i < GLOBAL.starforce.safeguard_stars.max || star_enhance_modes[i]) {
             s.g.safeguards["sg" + i] = 0;
             _sd.safeguards["sg" + i] = 0;
         }
@@ -930,8 +965,8 @@ let analyze_starforce = function(d) {
                 ++sd.tot_safeguards;
 
                 //fail safeguard counts as fail
-                ++s.g.fail;
-                ++sd.fail;
+                ++s.g[GLOBAL.starforce_enums.FAIL];
+                ++sd[GLOBAL.starforce_enums.FAIL];
             } else {
                 ++sd[result];
                 ++s.g[result];

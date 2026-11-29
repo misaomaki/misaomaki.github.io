@@ -67,7 +67,8 @@ const GLOBAL = {
         0: "success",
         2: "fail",
         3: "sc_success",
-        5: "destroy"
+        5: "destroy",
+        6: "safeguard"
     }
 };
 
