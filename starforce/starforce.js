@@ -50,22 +50,20 @@ var star_enhance_level = function(star, level = 1, superior = false, safeguard =
     apply enhancement mode levels 2-4 to the level 1 rates at this star.
     returns [success, destroy, safeguarded].
 
-    safeguarded is the chance that the attempt would have boomed at level 1, but the enhancement level protected it.
-    the boom chance is a set share of the non-success chance at each level, so this is
-    (level 1 share - this level's share) x this level's non-success chance.
+    safeguarded is the chance that the attempt would have boomed at the original (level 1) rate, but the enhancement level
+    protected it: original boom chance - this level's boom chance. a roll in that range is a safeguard instead of a boom.
     it comes out of the fail chance, so the success and boom chances don't change.
-    ex: 18 stars level 4. level 1 share is 8%, level 4 share is 0%, so 8% x 92% = 7.36% of attempts are safeguarded
+    ex: 18 stars level 3. 6.8% - 1.8% = 5% of attempts are safeguarded
 */
 var star_enhance_rates = function(star, enhance_level, success_rate, destroy_rate) {
     let enhance_mode = star_enhance_modes[star] && star_enhance_modes[star][enhance_level];
 
-    if (!enhance_mode || success_rate >= 1) {
+    if (!enhance_mode) {
         return [success_rate, destroy_rate, 0];
     }
 
     let [enhance_success, enhance_destroy] = enhance_mode;
-    let level1_share = destroy_rate / (1 - success_rate);
-    let safeguarded = +Math.max(0, level1_share * (1 - enhance_success) - enhance_destroy).toFixed(6);
+    let safeguarded = +Math.max(0, destroy_rate - enhance_destroy).toFixed(6);
 
     return [enhance_success, enhance_destroy, safeguarded];
 };
