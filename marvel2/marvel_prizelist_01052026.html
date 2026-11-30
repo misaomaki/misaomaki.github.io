@@ -1,0 +1,506 @@
+<script>
+    gacha_db = [{"All-Star Hair Coupon":4,"All-Star Face Coupon":4,"Gachapon Ticket (5)":4,"Hyper Teleport Rock (7 Days)":4,"Premium Surprise Style Box":3,"Valentine Surprise Style Box":3,"Halloween Surprise Style Box":3,"Wisp's Wondrous Wonderberry":4,"Anniversary Surprise Style Box":3,"Black Mage Surprise Style Box":3,"Black Friday Royal Hair Coupon":4,"Black Friday Royal Face Coupon":4,"Anniversary Royal Hair Coupon":4,"Anniversary Royal Face Coupon":4,"Incredible Chaos Scroll of Goodness 50% (3)":3,"Mix Dye Coupon Ticket":3,"Metus (perm)":1,"Mors (perm)":1,"Invidia (perm)":1,"Royal Hair Coupon (3)":2,"Royal Face Coupon (3)":2,"Gachapon Ticket (11)":1,"Golden Hammer 100 % Coupon (2)":1.5,"Hyper Teleport Rock (30 Days)":2,"Onyx Apple (50)":0.5,"Glowing Cube (11)":0.5,"Bright Cube (5)":0.5,"Bonus Glowing Cube (5)":0.5,"Unique Potential Scroll 80%":1,"Unique Potential Scroll 60%":1.69,"Red Familiar Card (6)":1,"Permanent Hyper Teleport Rock Coupon":0.04,"Gachapon Ticket (50)":0.1,"Bright Cube (11)":0.3,"Bonus Glowing Cube (11)":0.3,"Violet Cube (3)":0.4,"Violet Cube (5)":0.3,"Unique Potential Scroll 100%":0.5,"Scarlet Ring":0.3,"Scarlet Earring":0.3,"Scarlet Shoulder":0.3,"Superior Engraved Gollux Belt":0.3,"Superior Engraved Gollux Pendant":0.3,"Superior Gollux Earrings":0.3,"Tyrant Hyades Gloves":0.3,"Tyrant Hermes Gloves":0.3,"Tyrant Charon Gloves":0.3,"Tyrant Lycaon Gloves":0.3,"Tyrant Altair Gloves":0.3,"Tyrant Hyades Cloak":0.3,"Tyrant Hermes Cloak":0.3,"Tyrant Charon Cloak":0.3,"Tyrant Lycaon Cloak":0.3,"Tyrant Altair Cloak":0.3,"Tyrant Hyades Boots":0.3,"Tyrant Hermes Boots":0.3,"Tyrant Charon Boots":0.3,"Tyrant Lycaon Boots":0.3,"Tyrant Altair Boots":0.3,"Tyrant Hyades Belt":0.3,"Tyrant Hermes Belt":0.3,"Tyrant Charon Belt":0.3,"Tyrant Lycaon Belt":0.3,"Tyrant Altair Belt":0.3,"AbsoLab Knight Shoulder":0.3,"AbsoLab Mage Shoulder":0.3,"AbsoLab Archer Shoulder":0.3,"AbsoLab Thief Shoulder":0.3,"AbsoLab Pirate Shoulder":0.3,"AbsoLab Knight Gloves":0.3,"AbsoLab Mage Gloves":0.3,"AbsoLab Archer Gloves":0.3,"AbsoLab Bandit Gloves":0.3,"AbsoLab Pirate Gloves":0.3,"AbsoLab Knight Helm":0.3,"AbsoLab Mage Crown":0.3,"AbsoLab Archer Hood":0.3,"AbsoLab Bandit Cap":0.3,"AbsoLab Pirate Fedora":0.3,"AbsoLab Knight Suit":0.3,"AbsoLab Mage Suit":0.3,"AbsoLab Archer Suit":0.3,"AbsoLab Bandit Suit":0.3,"AbsoLab Pirate Suit":0.3,"AbsoLab Knight Cape":0.3,"AbsoLab Mage Cape":0.3,"AbsoLab Archer Cape":0.3,"AbsoLab Bandit Cape":0.3,"AbsoLab Pirate Cape":0.3,"AbsoLab Knight Shoes":0.3,"AbsoLab Mage Shoes":0.3,"AbsoLab Archer Shoes":0.3,"AbsoLab Bandit Shoes":0.3,"AbsoLab Pirate Shoes":0.3,"Arcane Umbra Mage Shoes":0.05,"Arcane Umbra Archer Shoes":0.05,"Arcane Umbra Knight Shoes":0.05,"Arcane Umbra Thief Shoes":0.05,"Arcane Umbra Pirate Shoes":0.05,"Arcane Umbra Knight Gloves":0.05,"Arcane Umbra Mage Gloves":0.05,"Arcane Umbra Archer Gloves":0.05,"Arcane Umbra Thief Gloves":0.05,"Arcane Umbra Pirate Gloves":0.05,"Arcane Umbra Knight Cape":0.05,"Arcane Umbra Mage Cape":0.05,"Arcane Umbra Archer Cape":0.05,"Arcane Umbra Thief Cape":0.05,"Arcane Umbra Pirate Cape":0.05,"Legendary Potential Scroll 50%":0.05,"King of Beasts Hide":0.05,"King of Beasts Totem":0.05,"Ryude's Sword":0.06,"Alicia's Mutated Staff":0.09,"Lightseeker":0.09,"Aquarius Crown":0.06,"100% 15-Star Enhancement (Lv. 150)":0.5,"100% 15-Star Enhancement (Lv. 160)":0.5,"100% 17-Star Enhancement (Lv. 150)":0.2,"100% 17-Star Enhancement (Lv. 160)":0.2,"100% 20-Star Enhancement (Lv. 160)":0.04,"Star Force +1-Star Enhancement Scroll 30%":0.2,"Star Force +1-Star Enhancement Scroll 50%":0.05,"Scroll Fuser":0.5,"Commander Magician's Ring Coupon (90 Days)":1.5,"Breath of Divinity":0.01,"Lightning God Ring":0.03,"Lucid's Earrings Coupon":0.05,"Tinkerer's Black Belt":0.05,"Tinkerer's Black Shoulder Accessory":0.05,"Cursed Kaiserium":0.09,"Reaper's Pendant":0.05,"Dark Doom Totem":0.02,"Dark Avenger Totem":0.02,"Dark Hellia Totem":0.02,"Dark Grin Totem":0.02,"Hunter Totem":0.02,"Firestarter Ring Coupon":0.02,"The Ring of Torment Coupon":0.02,"X One-Handed Weapon Attack Scroll":0.03,"X One-Handed Weapon Magic ATT Scroll":0.03,"X Two-Handed Weapon Attack Scroll":0.03,"X Two-Handed Weapon Magic ATT Scroll":0.03,"X Armor Attack Scroll":0.03,"X Armor Magic ATT Scroll":0.03,"X Accessory Attack Scroll":0.03,"X Accessory Magic ATT Scroll":0.03,"X Pet Equipment Attack Scroll":0.03,"X Pet Equipment Magic ATT Scroll":0.03,"Scroll for V One-Handed Weapon for ATT 100%":0.02,"Scroll for V One-Handed Weapon for Magic ATT 100%":0.02,"Scroll for V Two-Handed Weapon for ATT 100%":0.02,"Scroll for V Two-Handed Weapon for Magic ATT 100%":0.02,"Scroll for V Armor for ATT 100%":0.02,"Scroll for V Armor for Magic ATT 100%":0.02,"Scroll for V Accessory for ATT 100%":0.02,"Scroll for V Accessory for Magic ATT 100%":0.02,"Scroll for V Pet Equip. for ATT 100%":0.02,"Scroll for V Pet Equip. for Magic ATT 100%":0.02,"Battle-Roid (M) Coupon":0.4,"Battle-Roid (F) Coupon":0.4,"Outlaw Heart":0.01,"Dreaming Lucid Familiar":0.03,"Lil Magnus Familiar":0.03,"Lil Hilla Familiar":0.03,"Lil Arkarium Familiar":0.03,"Lil Orchid Familiar":0.03,"Lil Von Leon Familiar":0.03,"Lil Cygnus Familiar":0.03,"Lil Luminous (Light) Familiar":0.03,"Lil Luminous (Dark) Familiar":0.03,"Lil Luminous (Equilibrium) Familiar":0.03,"Lil Mercedes Familiar":0.03,"Lil Phantom Familiar":0.03,"Lil Shade Familiar":0.03,"Verus Hilla Familiar":0.03,"Guard Captain Darknell Familiar":0.03},{"Royal Hair Coupon":3,"Royal Face Coupon":3,"Change Royal Hair Coupon":3,"Change Royal Face Coupon":3,"2x EXP Coupon (1 Hour) (6)":3,"2x Drop Coupon (1 Hour) (6)":3,"4-hour 2x EXP Special Coupon":2,"1-day 2x EXP Special coupon":2,"Shield Scroll":7,"Guardian Scroll":7,"Red Familiar Card":5,"Bonus Glowing Cube":4,"Glowing Cube (2)":4,"Chaos Scroll of Goodness 50%":5,"Special Bonus Potential Scroll":5,"Perfect Innocence Scroll":3,"Superior Shielding Ward":3,"20 Slot Soul Bag":0.4,"20 Slot Herb Bag":0.4,"20 Slot Mineral Bag":0.4,"20 Slot Production Bag":0.4,"20 Slot Recipe Bag":0.4,"20 Slot Chair Bag":0.4,"20 Slot Title Bag":0.4,"20 Slot Scroll Bag":0.4,"40 Slot Chair Bag":0.8,"40-Slot Soul Bag":0.8,"Violet Cube":0.2,"Innocence Scroll 50% (3)":0.5,"Epic Potential Scroll 50% (3)":0.5,"Eternal Flame of Rebirth (5)":0.5,"Powerful Rebirth Flame (10)":0.5,"Platinum Scissors of Karma":2,"Fantastical Android (M) Coupon":0.6,"Fantastical Android (F) Coupon":0.6,"Summeroid (M) Coupon":1,"Summeroid (F) Coupon":1,"Princessoid Coupon":1,"Zero Android Coupon":1,"Golden Hammer 100% Coupon":0.5,"Onyx Apple (25)":0.5,"Transparent Cape":0.2,"Transparent Gloves":0.2,"Transparent Shoes":0.2,"Transparent Earrings":0.2,"Transparent Hat":0.2,"Transparent Eye Accessory":0.2,"Transparent Face Accessory":0.2,"Universal Transparent Weapon":0.2,"Transparent Katara":0.2,"Transparent Claw":0.2,"Transparent Knuckle":0.2,"Transparent Wand":0.2,"Transparent Shield":0.2,"Gachapon Ticket (5)":2,"Premium Surprise Style Box (2)":2,"Gachapon Ticket (25)":0.2,"Premium Surprise Style Box (11)":0.3,"Nodestone (50)":0.3,"Rise and Shine! Chair":0.4,"Mysterious Scroll Chair":0.4,"Rabbit Monster Play Date Chair":0.4,"Animal Crystal Ball Chair":0.4,"Cutie Trio Chair":0.25,"Fireworks Festival Chair":0.25,"Desert Rabbit Sofa Chair":0.4,"Peek-A-Boo Mushroom Chair":0.2,"Cat-in-a-Box Chair":0.4,"Maplegotchi":0.4,"Sun Chair":0.2,"Pink Bean Ice Cream Umbrella":0.4,"Lidium Heart":0.4,"Superior Lidium Heart":0.3,"Titanium Heart":0.2,"Electronic Heart Ω-Series":0.3,"Dominator Pendant":0.32,"Sweetwater Cape":0.07,"Sweetwater Gloves":0.07,"Sweetwater Hat":0.07,"Sweetwater Pendant":0.07,"Sweetwater Monocle":0.07,"Sweetwater Earrings":0.06,"Sweetwater Tattoo":0.06,"Sweetwater Belt":0.07,"Sweetwater Shoulder":0.07,"Sweetwater Suit":0.07,"Sweetwater Shoes":0.07,"Sweetwater Shining Rod":0.07,"Sweetwater Soul Shooter":0.07,"Sweetwater Demon Sword":0.07,"Sweetwater Chain Sword":0.07,"Sweetwater Tigress Scepter":0.07,"Sweetwater Psy-limiter":0.07,"Sweetwater Sword":0.07,"Sweetwater Axe":0.07,"Sweetwater Mace":0.07,"Sweetwater Knife":0.07,"Sweetwater Katara":0.07,"Sweetwater Cane":0.07,"Sweetwater Wand":0.07,"Sweetwater Staff":0.07,"Sweetwater Two-Handed Sword":0.07,"Sweetwater Two-Handed Axe":0.07,"Sweetwater Maul":0.07,"Sweetwater Spear":0.07,"Sweetwater Polearm":0.07,"Sweetwater Bow":0.07,"Sweetwater Crossbow":0.07,"Sweetwater Steer":0.07,"Sweetwater Grip":0.07,"Sweetwater Shooter":0.07,"Sweetwater Twin Angels":0.07,"Sweetwater Hand Cannon":0.07,"Sweetwater Katana":0.07,"Sweetwater Wind":0.07,"Sweetwater Chain":0.07,"Sweetwater Lucent Gauntlet":0.07,"Sweetwater Gauntlet Buster":0.07,"Sweetwater Ancient Bow":0.07,"Sweetwater Ritual Fan":0.07,"Sweetwater Bladecaster":0.07,"Sweetwater Whispershot":0.07,"Sweetwater Chakram":0.07,"Meister Shoulder":0.1,"Meister Earring":0.1,"Meister Ring":0.1,"AbsoLab Sureshot Bow":0.07,"AbsoLab Crossbow":0.07,"AbsoLab Dual Bowguns":0.07,"AbsoLab Shining Rod":0.07,"AbsoLab Spellsong Wand":0.07,"AbsoLab Spellsong Staff":0.07,"AbsoLab Lucent Gauntlet":0.07,"AbsoLab Summoner":0.07,"AbsoLab Psy-limiter":0.07,"AbsoLab Scepter":0.07,"AbsoLab Desperado":0.07,"AbsoLab Saber":0.07,"AbsoLab Axe":0.07,"AbsoLab Bit Hammer":0.07,"AbsoLab Broad Saber":0.07,"AbsoLab Broad Axe":0.07,"AbsoLab Broad Hammer":0.07,"AbsoLab Piercing Spear":0.07,"AbsoLab Hellslayer":0.07,"AbsoLab Pile God":0.07,"AbsoLab Katana":0.07,"AbsoLab Chain":0.07,"AbsoLab Blade Lord":0.07,"AbsoLab Katara":0.07,"AbsoLab Forked Cane":0.07,"AbsoLab Revenge Guard":0.07,"AbsoLab Whip Blade":0.07,"AbsoLab Soul Shooter":0.07,"AbsoLab Blast Knuckle":0.07,"AbsoLab Point Gun":0.07,"AbsoLab Blast Cannon":0.07,"AbsoLab Ancient Bow":0.07,"AbsoLab Monster Ritual Fan":0.07,"AbsoLab Chakram":0.07,"Tinkerer's Red Belt":0.03,"Tinkerer's Red Shoulder Accessory":0.03,"Magnificent Darknell Soul":0.15,"Magnificent Damien Soul":0.15,"Magnificent Lotus Soul":0.15,"Magnificent Magnus Soul":0.15,"Magnificent Cygnus Soul":0.15,"Magnificent Lucid Soul":0.1,"Magnificent Will Soul":0.1,"Invisible Damage Skin":0.05,"Android Ear Sensor Clip":0.1},{"Tinkerer's Chest":6,"Gachapon Ticket":6,"Glowing Cube":6,"Red Familiar Card":6,"Hyper Teleport Rock [1day]":6,"Respawn Pass":6,"Beauty Salon Hair Slot Coupon":6,"Beauty Salon Face Slot Coupon":6,"4-hour 2x EXP Special Coupon":2,"Glowing Cube (2)":2,"Red Familiar Card (2)":2,"Bright Cube":2,"Onyx Apple (5)":2,"Innocence Scroll 50%":3,"Clean Slate Scroll 20% (2)":2,"Epic Potential Scroll 50%":3,"Equip Tab 4 Slot Coupon":2,"Use Tab 4 Slot Coupon":2,"Set-up Tab 4 Slot Coupon":2,"ETC Tab 4 Slot Coupon":2,"Equip Tab 8 Slot Coupon":2,"Use Tab 8 Slot Coupon":2,"Set-Up Tab 8 Slot Coupon":2,"Etc Tab 8 Slot Coupon":2,"Incredible Chaos Scroll of Goodness 50%":2,"Eternal Flame of Rebirth (3)":2,"Powerful Rebirth Flame (5)":2,"Pure Equip Enhancement Scroll":1.7,"Pure Equip Enhancement Scroll (2)":0.7,"Sea-lixir":0.3,"Love Potion":0.3,"Tangy Tonic":0.3,"Robot":0.36,"VIP Warrior Shield":0.48,"VIP Magician Shield":0.48,"VIP Thief Shield":0.48,"Dragon Khanjar":0.48,"Bed Head Coupon (M)":0.4,"Vivacious Wavy Hair Coupon (F)":0.4,"Novel Spunky Evan Hair Coupon":0.4,"Ballroom Classic Hair Coupon":0.4,"Kerning City Hair Coupon":0.4,"Pretty Girl Hair Coupon (F)":0.4,"Trait Boost Potion":0.4,"Storm Growth Potion":0.2,"VIP Necklace":0.2,"Terminus Defender":0.08,"Terminus Illuminator":0.08,"Terminus Firebreather":0.08,"Terminus Vanquisher":0.08,"Terminus Jaeger":0.08,"Terminus Scepter":0.08,"Terminus Divider":0.08,"Terminus Chopper":0.08,"Terminus Crusher":0.08,"Terminus Prowler":0.08,"Terminus Silencer":0.08,"Terminus Orchestrator":0.08,"Terminus Enchanter":0.08,"Terminus Mesmerizer":0.08,"Terminus Dominator":0.08,"Terminus Devastator":0.08,"Terminus Demolisher":0.08,"Terminus Impaler":0.08,"Terminus Warmonger":0.08,"Terminus Stormchaser":0.08,"Terminus Bolter":0.08,"Terminus Executioner":0.08,"Terminus Striker":0.08,"Terminus Raider":0.08,"Terminus Raptor":0.08,"Terminus Scorcher":0.08,"Terminus Grand Master":0.08,"Terminus Summoner":0.08,"Terminus Psy-limiter":0.08,"Terminus Chain":0.08,"Terminus Lucent Gauntlet":0.08,"Terminus Gauntlet":0.08,"Terminus Ancient Bow":0.08,"Terminus Ritual Fan":0.08,"Terminus Bladecaster":0.08,"Terminus Whispershot":0.08,"Terminus Chakram":0.08,"Marvelous":0.08,"Tinkerer's Blue Belt":0.08,"Tinkerer's Blue Shoulder Accessory":0.08,"Magnus's Rage":0.01,"Hilla's Rage":0.01}];
+</script>
+
+<div data-v-b39f2c8a="" class="c-lightbox forComponent marvel-machine-game-lightbox">
+    <div data-v-b39f2c8a="" class="c-lightbox__inner-box-wrapper">
+      <div data-v-b39f2c8a="" class="c-lightbox__inner-box">
+        <div data-v-b39f2c8a="" class="c-lightbox__close-icon">X</div>
+        <div data-v-b39f2c8a="" class="c-lightbox__item">
+          <div data-v-b4a93dd9="" class="marvel-machine-boxy mavel-machine-game-popup marvel-machine-boxy--type2">
+            <div data-v-b4a93dd9="" class="marvel-machine-boxy__inner-wrapper">
+              <!---->
+              <!---->
+              <!---->
+              <div data-v-c4c80a03="" class="mavel-machine-prizes prizes">
+                <div data-v-c4c80a03="" class="mavel-machine-prizes__title">Prizes</div>
+                <div data-v-c4c80a03="" class="mavel-machine-prizes__sub-title"> See all the reward rates for Marvel Machine <a data-v-c4c80a03="" href="https://www.nexon.com/maplestory/general-post/5763" class="" target="_blank">HERE</a>. </div>
+                <div data-v-b4a93dd9="" data-v-c4c80a03="" class="marvel-machine-boxy mavel-machine-prizes-list marvel-machine-boxy--type1">
+                  <div data-v-b4a93dd9="" class="marvel-machine-boxy__inner-wrapper">
+                    <div data-v-c4c80a03="" class="mavel-machine-prizes-list__wrapper">
+                      <div data-v-c4c80a03="" class="mavel-machine-prizes-list__each">
+                        <div data-v-b4a93dd9="" data-v-c4c80a03="" class="marvel-machine-boxy mavel-machine-prizes-list__img-boxy marvel-machine-boxy--type3">
+                          <div data-v-b4a93dd9="" class="marvel-machine-boxy__inner-wrapper">
+                            <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item-detail">
+                              <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item-detail-text">100% 15-Star Enhancement (Lv. 150)</div>
+                              <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item-detail-img" style="background-image: url(&quot;https://nxcache.nexon.net/maplestory/shop/gachapon/img/items/100%25-15-Star-Enhancement-%28Lv.-150%29.png&quot;);"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div data-v-c4c80a03="" class="mavel-machine-prizes-list__items">
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">100% 15-Star Enhancement (Lv. 150)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">100% 15-Star Enhancement (Lv. 160)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">100% 17-Star Enhancement (Lv. 150)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">100% 17-Star Enhancement (Lv. 160)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">100% 20-Star Enhancement (Lv. 160)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Archer Cape</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Archer Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Archer Hood</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Archer Shoes</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Archer Shoulder</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Archer Suit</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Bandit Cap</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Bandit Cape</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Bandit Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Bandit Shoes</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Bandit Suit</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Knight Cape</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Knight Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Knight Helm</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Knight Shoes</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Knight Shoulder</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Knight Suit</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Mage Cape</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Mage Crown</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Mage Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Mage Shoes</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Mage Shoulder</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Mage Suit</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Pirate Cape</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Pirate Fedora</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Pirate Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Pirate Shoes</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Pirate Shoulder</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Pirate Suit</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Thief Shoulder</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Alicia's Mutated Staff</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">All-Star Face Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">All-Star Hair Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Anniversary Royal Face Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Anniversary Royal Hair Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Anniversary Surprise Style Box</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Aquarius Crown</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Archer Cape</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Archer Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Archer Shoes</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Knight Cape</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Knight Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Knight Shoes</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Mage Cape</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Mage Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Mage Shoes</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Pirate Cape</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Pirate Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Pirate Shoes</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Thief Cape</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Thief Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Arcane Umbra Thief Shoes</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Battle-Roid (F) Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Battle-Roid (M) Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Black Friday Royal Face Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Black Friday Royal Hair Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Black Mage Surprise Style Box</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Bonus Glowing Cube (11)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Bonus Glowing Cube (5)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Breath of Divinity</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Bright Cube (11)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Bright Cube (5)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Commander Magician's Ring Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Cursed Kaiserium</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Dark Avenger Totem</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Dark Doom Totem</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Dark Grin Totem</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Dark Hellia Totem</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Dreaming Lucid Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Firestarter Ring Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Gachapon Ticket (11)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Gachapon Ticket (5)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Gachapon Ticket (50)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Glowing Cube (11)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Golden Hammer 100 % Coupon (2)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Guard Captain Darknell Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Halloween Surprise Style Box</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Hunter Totem</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Hyper Teleport Rock (30 Days)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Hyper Teleport Rock (7 Days)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Incredible Chaos Scroll of Goodness 50% (3)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Invidia (perm)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">King of Beasts Hide</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">King of Beasts Totem</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Legendary Potential Scroll 50%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lightning God Ring</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lightseeker</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lil Arkarium Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lil Cygnus Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lil Hilla Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lil Luminous (Dark) Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lil Luminous (Equilibrium) Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lil Luminous (Light) Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lil Magnus Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lil Mercedes Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lil Orchid Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lil Phantom Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lil Shade Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lil Von Leon Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lucid's Earrings Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Metus (perm)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Mix Dye Coupon Ticket</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Mors (perm)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Onyx Apple (50)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Outlaw Heart</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Permanent Hyper Teleport Rock Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Premium Surprise Style Box</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Reaper's Pendant</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Red Familiar Card (6)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Royal Face Coupon (3)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Royal Hair Coupon (3)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Ryude's Sword</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scarlet Earring</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scarlet Ring</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scarlet Shoulder</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scroll for V Accessory for ATT 100%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scroll for V Accessory for Magic ATT 100%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scroll for V Armor for ATT 100%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scroll for V Armor for Magic ATT 100%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scroll for V One-Handed Weapon for ATT 100%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scroll for V One-Handed Weapon for Magic ATT 100%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scroll for V Pet Equip. for ATT 100%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scroll for V Pet Equip. for Magic ATT 100%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scroll for V Two-Handed Weapon for ATT 100%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scroll for V Two-Handed Weapon for Magic ATT 100%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Scroll Fuser</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Star Force +1-Star Enhancement Scroll 30%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Star Force +1-Star Enhancement Scroll 50%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Superior Engraved Gollux Belt</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Superior Engraved Gollux Pendant</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Superior Gollux Earrings</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">The Ring of Torment Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tinkerer's Black Belt</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tinkerer's Black Shoulder Accessory</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Altair Belt</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Altair Boots</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Altair Cloak</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Altair Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Charon Belt</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Charon Boots</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Charon Cloak</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Charon Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Hermes Belt</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Hermes Boots</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Hermes Cloak</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Hermes Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Hyades Belt</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Hyades Boots</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Hyades Cloak</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Hyades Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Lycaon Belt</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Lycaon Boots</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Lycaon Cloak</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tyrant Lycaon Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Unique Potential Scroll 100%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Unique Potential Scroll 60%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Unique Potential Scroll 80%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Valentine Surprise Style Box</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Verus Hilla Familiar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Violet Cube (3)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Violet Cube (5)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Wisp's Wondrous Wonderberry</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">X Accessory Attack Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">X Accessory Magic ATT Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">X Armor Attack Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">X Armor Magic ATT Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">X One-Handed Weapon Attack Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">X One-Handed Weapon Magic ATT Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">X Pet Equipment Attack Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">X Pet Equipment Magic ATT Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">X Two-Handed Weapon Attack Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">X Two-Handed Weapon Magic ATT Scroll</div>
+                        </div>
+                      </div>
+                      <div data-v-c4c80a03="" class="mavel-machine-prizes-list__each">
+                        <div data-v-b4a93dd9="" data-v-c4c80a03="" class="marvel-machine-boxy mavel-machine-prizes-list__img-boxy marvel-machine-boxy--type3">
+                          <div data-v-b4a93dd9="" class="marvel-machine-boxy__inner-wrapper">
+                            <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item-detail">
+                              <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item-detail-text">1-day 2x EXP Special coupon</div>
+                              <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item-detail-img" style="background-image: url(&quot;https://nxcache.nexon.net/maplestory/shop/gachapon/img/items/1-day-2x-EXP-Special-coupon.png&quot;);"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div data-v-c4c80a03="" class="mavel-machine-prizes-list__items">
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">1-day 2x EXP Special coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">20 Slot Chair Bag</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">20 Slot Herb Bag</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">20 Slot Mineral Bag</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">20 Slot Production Bag</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">20 Slot Recipe Bag</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">20 Slot Scroll Bag</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">20 Slot Soul Bag</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">20 Slot Title Bag</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">2x Drop Coupon (1 Hour) (6)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">2x EXP Coupon (1 Hour) (6)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">4-hour 2x EXP Special Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">40 Slot Chair Bag</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">40-Slot Soul Bag</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Ancient Bow</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Axe</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Bit Hammer</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Blade Lord</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Blast Cannon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Blast Knuckle</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Broad Axe</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Broad Hammer</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Broad Saber</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Chain</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Chakram</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Crossbow</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Desperado</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Dual Bowguns</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Forked Cane</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Hellslayer</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Katana</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Katara</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Lucent Gauntlet</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Memorial Staff</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Monster Ritual Fan</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Piercing Spear</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Pile God</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Point Gun</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Psy-limiter</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Revenge Guard</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Saber</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Shining Rod</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Soul Shooter</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Spellsong Staff</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Spellsong Wand</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Summoner</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Sureshot Bow</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Whip Blade (Pirate)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">AbsoLab Whip Blade (Thief)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Android Ear Sensor Clip</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Animal Crystal Ball Chair</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Bonus Glowing Cube</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Cat-in-a-Box Chair</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Change Royal Face Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Change Royal Hair Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Chaos Scroll of Goodness 50%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Cutie Trio Chair</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Desert Rabbit Sofa Chair</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Dominator Pendant</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Electronic Heart O-Series</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Epic Potential Scroll 50% (3)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Eternal Flame of Rebirth (5)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Fantastical Android (F) Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Fantastical Android (M) Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Fireworks Festival Chair</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Gachapon Ticket (25)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Gachapon Ticket (5)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Glowing Cube (2)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Golden Hammer 100% Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Guardian Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Innocence Scroll 50% (3)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Invisible Damage Skin</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Lidium Heart</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Magnificent Cygnus Soul</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Magnificent Damien Soul</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Magnificent Darknell Soul</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Magnificent Lotus Soul</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Magnificent Lucid Soul</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Magnificent Magnus Soul</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Magnificent Will Soul</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Maplegotchi</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Meister Earring</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Meister Ring</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Meister Shoulder</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Mysterious Scroll Chair</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Nodestone (50)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Onyx Apple (25)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Peek-A-Boo Mushroom Chair</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Perfect Innocence Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Pink Bean Ice Cream Umbrella</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Platinum Scissors of Karma</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Powerful Rebirth Flame (10)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Premium Surprise Style Box (11)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Premium Surprise Style Box (2)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Princessoid Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Rabbit Monster Play Date Chair</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Red Familiar Card</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Rise and Shine! Chair</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Royal Face Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Royal Hair Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Shield Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Special Bonus Potential Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Summeroid (F) Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Summeroid (M) Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sun Chair</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Superior Lidium Heart</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Superior Shielding Ward</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Ancient Bow</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Axe</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Belt</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Bladecaster</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Bow</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Cane</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Cape</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Chain</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Chain Sword</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Chakram</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Crossbow</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Demon Sword</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Earrings</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Gauntlet Buster</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Grip</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Hand Cannon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Hat</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Katana</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Katara</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Knife</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Lucent Gauntlet</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Mace</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Maul</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Memorial Staff</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Monocle</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Pendant</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Polearm</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Psy-limiter</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Ritual Fan</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Shining Rod</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Shoes</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Shooter</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Shoulder</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Soul Shooter</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Spear</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Staff</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Steer</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Suit</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Sword</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Tattoo</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Twin Angels</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Two-Handed Axe</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Two-Handed Sword</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Wand</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Whispershot</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sweetwater Wind</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tinkerer's Red Belt</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tinkerer's Red Shoulder Accessory</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Titanium Heart</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Transparent Cape</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Transparent Claw</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Transparent Earrings</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Transparent Eye Accessory</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Transparent Face Accessory</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Transparent Gloves</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Transparent Hat</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Transparent Katara</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Transparent Knuckle</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Transparent Shield</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Transparent Shoes</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Transparent Wand</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Universal Transparent Weapon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Violet Cube</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Zero Android Coupon</div>
+                        </div>
+                      </div>
+                      <div data-v-c4c80a03="" class="mavel-machine-prizes-list__each">
+                        <div data-v-b4a93dd9="" data-v-c4c80a03="" class="marvel-machine-boxy mavel-machine-prizes-list__img-boxy marvel-machine-boxy--type3">
+                          <div data-v-b4a93dd9="" class="marvel-machine-boxy__inner-wrapper">
+                            <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item-detail">
+                              <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item-detail-text">4-hour 2x EXP Special Coupon</div>
+                              <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item-detail-img" style="background-image: url(&quot;https://nxcache.nexon.net/maplestory/shop/gachapon/img/items/4-hour-2x-EXP-Special-Coupon.png&quot;);"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div data-v-c4c80a03="" class="mavel-machine-prizes-list__items">
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">4-hour 2x EXP Special Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Ballroom Classic Hair Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Beauty Salon Face Slot Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Beauty Salon Hair Slot Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Bed Head Coupon (M)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Bright Cube</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Clean Slate Scroll 20% (2)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Dragon Khanjar</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Epic Potential Scroll 50%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Equip Tab 4 Slot Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Equip Tab 8 Slot Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">ETC Tab 4 Slot Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Etc Tab 8 Slot Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Eternal Flame of Rebirth (3)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Gachapon Ticket</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Glowing Cube</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Glowing Cube (2)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Hilla's Rage</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Hyper Teleport Rock [1day]</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Incredible Chaos Scroll of Goodness 50%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Innocence Scroll 50%</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Kerning City Hair Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Love Potion</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Magnus's Rage</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Marvelous</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Novel Spunky Evan Hair Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Onyx Apple (5)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Powerful Rebirth Flame (5)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Pretty Girl Hair Coupon (F)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Pure Equip Enhancement Scroll</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Pure Equip Enhancement Scroll (2)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Red Familiar Card</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Red Familiar Card (2)</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Respawn Pass</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Robot</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Sea-lixir</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Set-up Tab 4 Slot Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Set-Up Tab 8 Slot Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Storm Growth Potion</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tangy Tonic</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Ancient Bow</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Bladecaster</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Bolter</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Chain</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Chakram</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Chopper</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Crusher</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Defender</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Demolisher</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Devastator</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Divider</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Dominator</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Enchanter</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Executioner</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Firebreather</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Gauntlet</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Grand Master</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Illuminator</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Impaler</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Jaeger</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Lucent Gauntlet</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Memorial Staff</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Mesmerizer</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Orchestrator</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Prowler</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Psy-limiter</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Raider</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Raptor</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Ritual Fan</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Scorcher</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Silencer</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Stormchaser</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Striker</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Summoner</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Vanquisher</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Warmonger</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Terminus Whispershot</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tinkerer's Blue Belt</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tinkerer's Blue Shoulder Accessory</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Tinkerer's Chest</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Trait Boost Potion</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Use Tab 4 Slot Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Use Tab 8 Slot Coupon</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">VIP Magician Shield</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">VIP Necklace</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">VIP Thief Shield</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">VIP Warrior Shield</div>
+                          <div data-v-c4c80a03="" class="mavel-machine-prizes-list__item">Vivacious Wavy Hair Coupon (F)</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!---->
+              </div>
+            </div>
+          </div>
+          <!---->
+          <!---->
+        </div>
+      </div>
+    </div>
+  </div>

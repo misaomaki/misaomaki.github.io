@@ -1,0 +1,76 @@
+<div class="c-lightbox forComponent marvel-machine-game-lightbox marvel-sim-lightbox">
+  <div class="c-lightbox__inner-box-wrapper">
+    <div class="c-lightbox__inner-box">
+      <div class="c-lightbox__close-icon">X</div>
+      <div class="c-lightbox__item">
+        <div class="marvel-machine-boxy mavel-machine-game-popup marvel-machine-boxy--type2">
+          <div class="marvel-machine-boxy__inner-wrapper">
+            <div class="marvel-sim">
+              <div class="mavel-machine-game-popup__title">Simulate</div>
+
+              <div class="marvel-sim__setup">
+                <div class="marvel-sim__intro">Spin as many times as you like at once. Every item goes to My Items, and the last spin is shown on the machine.</div>
+                <div class="marvel-machine-boxy marvel-machine-boxy--type1 marvel-sim__panel">
+                  <div class="marvel-machine-boxy__inner-wrapper">
+                    <label class="marvel-sim__option">
+                      <input type="radio" name="marvelSimMode" value="spins" checked>
+                      <span>Spin</span>
+                      <input class="marvel-sim__field marvel-sim__field--number" id="simSpins" type="number" min="1" max="100000" value="11">
+                      <span>times</span>
+                    </label>
+                    <label class="marvel-sim__option">
+                      <input type="radio" name="marvelSimMode" value="nx">
+                      <span>Spin with</span>
+                      <input class="marvel-sim__field marvel-sim__field--number" id="simNx" type="number" min="4900" step="4900" value="49000">
+                      <span>NX</span>
+                    </label>
+                    <label class="marvel-sim__option">
+                      <input type="radio" name="marvelSimMode" value="item">
+                      <span>Spin until I get</span>
+                      <select class="marvel-sim__field marvel-sim__field--item" id="simItem"></select>
+                    </label>
+                    <label class="marvel-sim__option">
+                      <input type="radio" name="marvelSimMode" value="name">
+                      <span>Spin until I get an item that</span>
+                      <select class="marvel-sim__field" id="simNameMatch">
+                        <option value="includes">contains</option>
+                        <option value="startsWith">starts with</option>
+                        <option value="endsWith">ends with</option>
+                      </select>
+                      <input class="marvel-sim__field marvel-sim__field--text" id="simName" type="text" maxlength="40" placeholder="e.g. Arcane">
+                      <span class="marvel-sim__group">
+                        <span>in</span>
+                        <select class="marvel-sim__field" id="simSlot">
+                          <option value="-1">any slot</option>
+                          <option value="0">slot 1</option>
+                          <option value="1">slot 2</option>
+                          <option value="2">slot 3</option>
+                        </select>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+                <div class="marvel-sim__error"></div>
+                <div class="marvel-sim__actions">
+                  <div class="marvel-sim__btn marvel-sim__btn--secondary" id="btnViewResults" title="Stay here and see what you got">View Results</div>
+                  <div class="marvel-sim__btn" id="btnRunSimulation" title="Watch the last spin on the machine">Simulate</div>
+                </div>
+              </div>
+
+              <div class="marvel-sim__done hidden">
+                <div class="marvel-sim__summary"></div>
+                <div class="marvel-sim__stats"></div>
+                <div class="marvel-sim__items"></div>
+                <div class="marvel-sim__note">Every item is in My Items. The last spin is shown on the machine when you close this.</div>
+                <div class="marvel-sim__actions">
+                  <div class="marvel-sim__btn marvel-sim__btn--secondary" id="btnSimulateAgain">Simulate again</div>
+                  <div class="marvel-sim__btn" id="btnShowSimulation">Show on machine</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

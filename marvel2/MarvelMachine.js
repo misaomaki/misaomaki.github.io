@@ -160,7 +160,7 @@ const MarvelCustom = {
   async DoubleSpin() {
     let double_idx = MarvelCustom.doubleUp();
 
-    const items = document.querySelectorAll(".marvel-machine-result-item[data-v-3c112324]");
+    const items = document.querySelectorAll(".marvel-machine-result-item");
 
     items.forEach(item => {
       item.classList.add('doubleRunning');
@@ -278,6 +278,7 @@ const MarvelCustom = {
         }
 
         $(".mavel-machine-robot__capsules").html(itemCapsuleHtml);
+        MarvelCustom.applyItemImages(".mavel-machine-robot__capsules");
       }, 100)
       setTimeout(() => {
         document.querySelector('.mavel-machine-robot__main-face').classList.add('resultOn');
@@ -285,6 +286,7 @@ const MarvelCustom = {
         document.querySelector('.marvel-machine-main-play__double-btn').classList.add('showDouble');
 
         $(".marvel-machine-result__item-list").html(itemHtml);
+        MarvelCustom.applyItemImages(".marvel-machine-result__item-list");
         $(".marvel-machine-result").addClass("active");
         setTimeout(()=>{
           $(".marvel-machine-result").addClass("show");
@@ -344,7 +346,9 @@ const MarvelCustom = {
     $(".marvel-machine-result-balance__current-nx-balance").html(`Total NX Used: ${(nx_used + nx_used_double).toNumber()}`);
   },
   async GetCoupons() {
-    let coupons = this.generateCoupons();
+    //a finished simulation hands over its last spin so the machine shows that one instead of rolling a new one
+    let coupons = MarvelCustom.presetCoupons ?? this.generateCoupons();
+    MarvelCustom.presetCoupons = null;
 
     return await 
     {
@@ -356,10 +360,11 @@ const MarvelCustom = {
       }
     }
   },
-  generateCoupons: function() {
+  /* record = false leaves the spin out of totalRuns and My Items; simulations add their spins in one go when they finish */
+  generateCoupons: function(record = true) {
     let coupons = [];
 
-    ++MarvelMachine.game.totalRuns;
+    if (record) ++MarvelMachine.game.totalRuns;
 
     MarvelMachine.game.current_prng = [];
     MarvelMachine.game.current_prngMap = [];
@@ -371,7 +376,7 @@ const MarvelCustom = {
 
       let generated_item = "";
       
-      /* on the off chance that the rates they give fall short of adding up to 100 */
+      /* floating point rounding can leave a sliver at the top of the 0 to 1 range that maps to no item; roll again if it lands there */
       do {
         generated_item = MarvelCustom.get_random_result(gacha_db[i], (a)=>{
           MarvelMachine.game.current_prngMap.push(a);
@@ -381,21 +386,32 @@ const MarvelCustom = {
       } while (generated_item === "")
       ;
 
-      let item_url_name = MarvelCustom.get_item_url_name(ItemNameEquivalents[generated_item] ?? generated_item);
-
       coupon.couponCode = this.generateRandomCode();
       coupon.expiredDateTime = MarvelCustom.now;
       coupon.expired = false;
       coupon.itemName = generated_item;
-      coupon.itemImageName = item_url_name;
+      coupon.itemImageName = ItemNameEquivalents[generated_item] ?? generated_item;
       coupon.redeemBy = MarvelCustom.now;
       coupon.receiveddate = MarvelCustom.now;
 
       coupons.push(coupon);
-      MarvelMachine.game.resultItemsAll.unshift(coupon);
+      if (record) MarvelMachine.game.resultItemsAll.unshift(coupon);
     }
 
     return coupons;
+  },
+  /* add simulated spins to the totals and My Items (newest first, same order as spinning one at a time) */
+  recordSpins(spins) {
+    MarvelMachine.game.totalRuns += spins.length;
+    MarvelMachine.game.resultItemsAll = spins.flat().reverse().concat(MarvelMachine.game.resultItemsAll);
+  },
+  async startSpin() {
+    if (MarvelMachine.game.isSpinRunning) return false;
+
+    MarvelMachine.game.resultOn = false;
+    MarvelCustom.clearAnimation();
+
+    await MarvelMachine.actions.runSpin();
   },
   doubleUp() {
     const rates = {
@@ -426,11 +442,11 @@ const MarvelCustom = {
   },
   generateMarvelItemDisplay(item) {
     return `
-      <div data-v-3c112324="" class="marvel-machine-result-item">
-        <div data-v-3c112324="" class="marvel-machine-result-item__item-image" style="background-image: url(&quot;https://nxcache.nexon.net/maplestory/shop/gachapon/img/items/${item.itemImageName}.png&quot;);"></div>
-        <div data-v-3c112324="" class="marvel-machine-result-item__item-name">${item.itemName}</div>
-        <div data-v-3c112324="" class="marvel-machine-result-item__item-code"> Code: ${item.couponCode}
-        <div data-v-3c112324="" class="marvel-machine-result-item__item-code2 hidden">Code: <span data-v-3c112324="" class="couponCode2"></span> </div>
+      <div class="marvel-machine-result-item">
+        <div class="marvel-machine-result-item__item-image" data-item-image="${item.itemImageName}"></div>
+        <div class="marvel-machine-result-item__item-name">${item.itemName}</div>
+        <div class="marvel-machine-result-item__item-code"> Code: ${item.couponCode}
+        <div class="marvel-machine-result-item__item-code2 hidden">Code: <span class="couponCode2"></span> </div>
         </div>
       </div>
     `;
@@ -438,13 +454,36 @@ const MarvelCustom = {
   generateMarvelItemCapsule(item, idx) {
     return `
       <div 
-        class="mavel-machine-items-animation___capsule-image mavel-machine-items-animation___capsule-image--${idx+1}" data-v-7d995dd0="" 
-        style="background-image: url(&quot;https://nxcache.nexon.net/maplestory/shop/gachapon/img/items/${item.itemImageName}.png&quot;);">
+        class="mavel-machine-items-animation___capsule-image mavel-machine-items-animation___capsule-image--${idx+1}"
+        data-item-image="${item.itemImageName}">
       </div>
     `;
   },
   get_item_url_name(item_name) {
     return encodeURIComponent(item_name.replace(/\s/gi,"-")).replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/'/g, '%27');
+  },
+  /*
+    item images are stored in /marvel2/assets/items. after changing gacha_db or the prize list, run
+    `node marvel2/tools/fetch-item-images.js` to download any new ones. until then, missing images fall back to nexon's CDN.
+  */
+  itemImageFile(item_name) {
+    return item_name.replace(/\s/g, "-").replace(/[^A-Za-z0-9.\-]/g, "_") + ".png";
+  },
+  setItemImage(el, item_name) {
+    const local = `/marvel2/assets/items/${MarvelCustom.itemImageFile(item_name)}`;
+    $(el).css("background-image", `url("${local}")`);
+
+    // background-image has no error event, so probe the local file and swap to the CDN if it isn't there
+    const probe = new Image();
+    probe.onerror = () => {
+      $(el).css("background-image", `url("https://nxcache.nexon.net/maplestory/shop/gachapon/img/items/${MarvelCustom.get_item_url_name(item_name)}.png")`);
+    };
+    probe.src = local;
+  },
+  applyItemImages(container) {
+    $(container).find("[data-item-image]").each(function() {
+      MarvelCustom.setItemImage(this, this.dataset.itemImage);
+    });
   },
   generateUUID() { // Public Domain/MIT
     var d = new Date().getTime();//Timestamp
@@ -522,12 +561,16 @@ const MarvelCustom = {
 
     MarvelCustom.shuffle(catch_type);
 
+    //the map below works on a 0 to 1 range, but gacha_db rates are percentages that add up to ~100.
+    //scale every rate by the total so each item's share of the range matches its listed chance.
+    let total = catch_type.reduce((sum, key) => sum + sr[key], 0);
+
     let i_start = 0;
     let i_current = 0;
     for (let i = 0; i < catch_type.length; ++i) {
         let _i = catch_type[i];
 
-        i_current += sr[_i];
+        i_current += sr[_i] / total;
         
         catch_map[_i] = [
             i_start,
@@ -598,12 +641,11 @@ MarvelCustom.now = MarvelCustom.formatDate(new Date());
 
 $(function() {
   $("#btnPlay").on("click", async function() {
-    if (MarvelMachine.game.isSpinRunning) return false;
-    
-    MarvelMachine.game.resultOn = false;
-    MarvelCustom.clearAnimation();
-    
-    await MarvelMachine.actions.runSpin();
+    await MarvelCustom.startSpin();
+  });
+
+  $("#btnSimulate").on("click", function() {
+    MarvelSimulation.open();
   });
 
   $("#btnDouble").on("click", async function() {
@@ -644,7 +686,7 @@ $(function() {
 
   const prizeEvents = {
     bindClose() {
-      $(".c-lightbox.forComponent.marvel-machine-game-lightbox .c-lightbox__close-icon[data-v-b39f2c8a]").on("click", function() {
+      $(".c-lightbox.forComponent.marvel-machine-game-lightbox .c-lightbox__close-icon").on("click", function() {
         const pl = $(".c-lightbox.forComponent.marvel-machine-game-lightbox");
 
         pl.removeClass("show");
@@ -672,7 +714,7 @@ $(function() {
       for (let i = 0; i < parents.length; ++i) {
         const parent = parents.eq(i);
 
-        const items = parent.find('.mavel-machine-prizes-list__item[data-v-c4c80a03]');
+        const items = parent.find('.mavel-machine-prizes-list__item');
 
         items.each(function(idx) {
           const _this = $(this);
@@ -692,22 +734,19 @@ $(function() {
       }
     },
     bindItemViewer() {
-      $(".c-lightbox.forComponent.marvel-machine-game-lightbox .mavel-machine-prizes-list__item[data-v-c4c80a03]").on("click", function() {
+      $(".c-lightbox.forComponent.marvel-machine-game-lightbox .mavel-machine-prizes-list__item").on("click", function() {
         const _this = $(this);
         let text = _this.text();
-        let item = MarvelCustom.get_item_url_name(text);
-
-        let url = `https://nxcache.nexon.net/maplestory/shop/gachapon/img/items/${item}.png`;
 
         let parent = _this.closest(".mavel-machine-prizes-list__each");
-        let viewer = parent.find(".mavel-machine-prizes-list__item-detail-img[data-v-c4c80a03]");
-        let label = parent.find(".mavel-machine-prizes-list__item-detail-text[data-v-c4c80a03]");
+        let viewer = parent.find(".mavel-machine-prizes-list__item-detail-img");
+        let label = parent.find(".mavel-machine-prizes-list__item-detail-text");
         
         let index = parent.index();
 
         let gacha_rate = get_gacha_rate(index, text);
 
-        viewer.css("background-image", `url(${url})`);
+        MarvelCustom.setItemImage(viewer, text);
         label.html(`<span style="white-space:nowrap;">${text}</span><div style="font-size:0.8em">Chance: ${isNaN(gacha_rate) ? 'Not in rates page!' : `${gacha_rate}%`}</div>`);
       });
     }
@@ -821,7 +860,7 @@ $(function() {
       populateMyItems() {
         myItems.checkFirstArrowPaging();
         myItems.checkLastArrowPaging();
-        const container = $(".marvel-machine-my-items-list[data-v-927f66ae]");
+        const container = $(".marvel-machine-my-items-list");
     
         let html = "";
 
@@ -836,10 +875,11 @@ $(function() {
         }
     
         container.html(html);
+        MarvelCustom.applyItemImages(container);
       },
       /* populate paging numbers at bottom */
       populatePaging(pageAt = "first") {
-        const container = $(".pagination__numbers[data-v-6314d05e]");
+        const container = $(".pagination__numbers");
     
         let maxItemPage = Math.ceil((this.myItemsFiltered.length - ((this.currentPageView - 1) * this.maxPage * this.maxRows)) / this.maxRows);
 
@@ -869,14 +909,14 @@ $(function() {
     
         container.html(html);
 
-        const dotLeft = $(".pagination_dotbackward[data-v-6314d05e]");
+        const dotLeft = $(".pagination_dotbackward");
         if (hasExtraPagesLeft) {
           dotLeft.removeClass("hidden");
         } else {
           dotLeft.addClass("hidden");
         }
 
-        const dotRight = $(".pagination_dotforward[data-v-6314d05e]");
+        const dotRight = $(".pagination_dotforward");
         if (hasExtraPagesRight) {
           dotRight.removeClass("hidden");
         } else {
@@ -885,9 +925,9 @@ $(function() {
 
         /* first or last of the paging numbers to be defaulted to */
         if (pageAt === "first") {
-          container.find(".pagination__number[data-v-6314d05e]:first").trigger("click");
+          container.find(".pagination__number:first").trigger("click");
         } else {
-          container.find(".pagination__number[data-v-6314d05e]:last").trigger("click");
+          container.find(".pagination__number:last").trigger("click");
         }
       },
       generateItemRow(item) {
@@ -895,28 +935,28 @@ $(function() {
         let redeemed = false; //prng < 0.3;
     
         return `
-          <div data-v-927f66ae="" class="marvel-machine-my-items-list__item">
-            <div data-v-927f66ae="" class="marvel-machine-my-items-list__item-date-received">${ item.receiveddate }</div>
-            <div data-v-927f66ae="" class="marvel-machine-my-items-list__item-name">
-              <div data-v-927f66ae="" class="marvel-machine-my-items-list__item-image" style="background-image: url(&quot;https://nxcache.nexon.net/maplestory/shop/gachapon/img/items/${item.itemImageName}.png&quot;);"></div>
-              <div data-v-927f66ae="">${item.itemName}</div>
+          <div class="marvel-machine-my-items-list__item">
+            <div class="marvel-machine-my-items-list__item-date-received">${ item.receiveddate }</div>
+            <div class="marvel-machine-my-items-list__item-name">
+              <div class="marvel-machine-my-items-list__item-image" data-item-image="${item.itemImageName}"></div>
+              <div>${item.itemName}</div>
             </div>
-            <div data-v-927f66ae="" class="marvel-machine-my-items-list__item-code ${ redeemed ? 'redeemed' : ''}">${ redeemed ? 'Redeemed' : item.couponCode }</div>
-            <div data-v-927f66ae="" class="marvel-machine-my-items-list__item-exp-date">${ redeemed ? '-' : item.expiredDateTime }</div>
+            <div class="marvel-machine-my-items-list__item-code ${ redeemed ? 'redeemed' : ''}">${ redeemed ? 'Redeemed' : item.couponCode }</div>
+            <div class="marvel-machine-my-items-list__item-exp-date">${ redeemed ? '-' : item.expiredDateTime }</div>
           </div>
         `;
       },
       generatePagingNumber(pageId, select) {
         return `
-          <div data-v-6314d05e="" class="pagination__number ${select ? 'current' : ''}">
-            <span data-v-6314d05e="" class="pagination__number-text">
+          <div class="pagination__number ${select ? 'current' : ''}">
+            <span class="pagination__number-text">
               ${pageId}
             </span>
           </div>
         `;
       },        
       checkFirstArrowPaging() {
-        const leftArrow = $(".pagination__go-prev-page[data-v-6314d05e],.pagination__go-first-page[data-v-6314d05e]");
+        const leftArrow = $(".pagination__go-prev-page,.pagination__go-first-page");
         if (this.currentPage != 1) {
           leftArrow.removeClass("inactive");
         } else {
@@ -924,7 +964,7 @@ $(function() {
         }
       },   
       checkLastArrowPaging() {
-        const rightArrow = $(".pagination__go-next-page[data-v-6314d05e],.pagination__go-last-page[data-v-6314d05e]");
+        const rightArrow = $(".pagination__go-next-page,.pagination__go-last-page");
         if (this.currentPage != this.totalPages) {
           rightArrow.removeClass("inactive");
         } else {
@@ -933,8 +973,8 @@ $(function() {
       },
       bindEvents() {
         /* click paging number */
-        $(".pagination__numbers").on("click", ".pagination__number[data-v-6314d05e]", function() {
-          $(".pagination__number[data-v-6314d05e].current").removeClass("current");
+        $(".pagination__numbers").on("click", ".pagination__number", function() {
+          $(".pagination__number.current").removeClass("current");
           const _this = $(this);
           _this.addClass("current");
     
@@ -946,7 +986,7 @@ $(function() {
         });
 
         /* type in search */
-        $(".marvel-machine-my-items-seach__input[data-v-927f66ae]").on("keydown keyup", function() {
+        $(".marvel-machine-my-items-seach__input").on("keydown keyup", function() {
           let val = $(this).val().trim().toUpperCase();
 
           myItems.getMyItems(val);
@@ -956,12 +996,12 @@ $(function() {
         });
 
         /* click left or right nav arrows */
-        $(".pagination__go-prev-page[data-v-6314d05e]").on("click", function() {
+        $(".pagination__go-prev-page").on("click", function() {
           const _this = $(this);
 
           if (_this.hasClass("inactive")) return false;
 
-           let prev = $(".pagination__number[data-v-6314d05e].current").prev();
+           let prev = $(".pagination__number.current").prev();
 
            if (prev.length > 0) {
             prev.trigger("click");
@@ -973,7 +1013,7 @@ $(function() {
            }
         });
 
-        $(".pagination__go-first-page[data-v-6314d05e]").on("click", function() {
+        $(".pagination__go-first-page").on("click", function() {
           const _this = $(this);
 
           if (_this.hasClass("inactive")) return false;
@@ -984,12 +1024,12 @@ $(function() {
           myItems.populatePaging();
         });
 
-        $(".pagination__go-next-page[data-v-6314d05e]").on("click", function() {
+        $(".pagination__go-next-page").on("click", function() {
           const _this = $(this);
 
           if (_this.hasClass("inactive")) return false;
 
-           let next = $(".pagination__number[data-v-6314d05e].current").next();
+           let next = $(".pagination__number.current").next();
 
            if (next.length > 0) {
             next.trigger("click");
@@ -1001,7 +1041,7 @@ $(function() {
            }
         });
 
-        $(".pagination__go-last-page[data-v-6314d05e]").on("click", function() {
+        $(".pagination__go-last-page").on("click", function() {
           const _this = $(this);
 
           if (_this.hasClass("inactive")) return false;
@@ -1014,7 +1054,7 @@ $(function() {
       }
     };
 
-    $(".marvel-machine-my-items-column-titles__date-filter-item.year[data-v-927f66ae]").html(new Date().getFullYear());
+    $(".marvel-machine-my-items-column-titles__date-filter-item.year").html(new Date().getFullYear());
     prizeEvents.bindClose();
     myItems.getMyItems();
     myItems.populateMyItems();
@@ -1022,6 +1062,228 @@ $(function() {
     myItems.bindEvents();
   });
 });
+
+/*
+  simulate popup, opened with the BUY MARVEL button. ported from the "run simulation" dialog in marvel2.html (marvel/gachapon.js):
+  spin a number of times, spin with an amount of NX, or keep spinning until a specific item (or any item whose name matches) shows up.
+  every spin is rolled up front and added to My Items; the last one is then revealed on the machine.
+*/
+const MarvelSimulation = {
+  maxSpins: 100000, /* safety stop for the "until" modes. the rarest items are 0.01%, about 10,000 spins on average */
+  chunkSize: 2500, /* spins per batch before yielding so the page stays responsive and shows progress */
+  options: { mode: "spins", spins: "11", nx: "49000", item: "", nameMatch: "includes", name: "", slot: "-1" },
+  running: false,
+  cancelled: false,
+  pendingReveal: null, /* last simulated spin, revealed on the machine when the popup closes */
+
+  async open() {
+    /* not mid-spin or mid-double-up (isDoubleRunning stays true until the next spin, so check the animation instead) */
+    if (MarvelMachine.game.isSpinRunning || $(".marvel-machine-result-item.doubleRunning").length || $(".marvel-sim-lightbox").length) return;
+
+    let r = await fetch("/marvel2/marvel_simulate.html");
+    $("body").append(await r.text());
+
+    const pl = $(".marvel-sim-lightbox");
+    pl.addClass("active");
+    setTimeout(() => pl.addClass("show"), 100);
+
+    this.populateItems();
+    this.restoreOptions();
+    this.bindEvents(pl);
+  },
+  close() {
+    const pl = $(".marvel-sim-lightbox");
+    this.cancelled = this.running;
+    pl.removeClass("show");
+    setTimeout(() => pl.remove(), 100);
+
+    if (this.pendingReveal) {
+      MarvelCustom.presetCoupons = this.pendingReveal;
+      this.pendingReveal = null;
+      MarvelCustom.startSpin();
+    }
+  },
+  populateItems() {
+    const esc = this.escape;
+    const groups = gacha_db.map((tier, slot) => {
+      const options = Object.keys(tier)
+        .sort((a, b) => a.localeCompare(b))
+        .map(name => `<option value="${esc(name)}">${esc(name)} (${tier[name]}%)</option>`)
+        .join("");
+      return `<optgroup label="Slot ${slot + 1}">${options}</optgroup>`;
+    });
+    $("#simItem").html(`<option value="">Pick an item</option>` + groups.join(""));
+  },
+  restoreOptions() {
+    const o = this.options;
+    $(`input[name="marvelSimMode"][value="${o.mode}"]`).prop("checked", true);
+    $("#simSpins").val(o.spins);
+    $("#simNx").val(o.nx);
+    $("#simItem").val(o.item);
+    $("#simNameMatch").val(o.nameMatch);
+    $("#simName").val(o.name);
+    $("#simSlot").val(o.slot);
+  },
+  bindEvents(pl) {
+    pl.find(".c-lightbox__close-icon").on("click", () => this.close());
+
+    /* typing in or picking from a row selects that row's mode */
+    pl.find(".marvel-sim__option").on("focus input change", ".marvel-sim__field", function() {
+      $(this).closest(".marvel-sim__option").find('input[type="radio"]').prop("checked", true);
+    });
+    pl.find(".marvel-sim__field").on("keydown", e => {
+      if (e.key === "Enter") this.run(false);
+    });
+
+    pl.find("#btnRunSimulation").on("click", () => this.run(false));
+    pl.find("#btnViewResults").on("click", () => this.run(true));
+    pl.find("#btnSimulateAgain").on("click", () => {
+      pl.find(".marvel-sim__done").addClass("hidden");
+      pl.find(".marvel-sim__setup").removeClass("hidden");
+    });
+    pl.find("#btnShowSimulation").on("click", () => this.close());
+  },
+  /* read the form into a plan: how many spins at most, and (for the "until" modes) which spin result ends the run */
+  readPlan() {
+    const o = this.options;
+    o.mode = $('input[name="marvelSimMode"]:checked').val();
+    o.spins = $("#simSpins").val();
+    o.nx = $("#simNx").val();
+    o.item = $("#simItem").val();
+    o.nameMatch = $("#simNameMatch").val();
+    o.name = $("#simName").val();
+    o.slot = $("#simSlot").val();
+
+    const max = this.maxSpins;
+
+    if (o.mode === "spins" || o.mode === "nx") {
+      const spins = o.mode === "spins" ? Math.floor(+o.spins) : MarvelCustom.getSpinsFromNx(Math.floor(+o.nx));
+      if (!(spins >= 1)) {
+        return { error: o.mode === "spins" ? "Enter how many times to spin." : "That isn't enough NX for a spin (4,900 NX each, or 49,000 NX for 11)." };
+      }
+      if (spins > max) {
+        return { error: `You can simulate up to ${max.toNumber()} spins at a time.` };
+      }
+      return { spins };
+    }
+
+    if (o.mode === "item") {
+      if (!o.item) return { error: "Pick the item you want." };
+      return {
+        spins: max,
+        target: o.item,
+        /* the item counts in any slot it can appear in */
+        test: coupons => coupons.findIndex(c => c.itemName === o.item)
+      };
+    }
+
+    const text = o.name.trim();
+    if (!text) return { error: "Type part of an item name." };
+
+    const slots = o.slot === "-1" ? [0, 1, 2] : [+o.slot];
+    const how = { includes: "contains", startsWith: "starts with", endsWith: "ends with" }[o.nameMatch];
+    const matches = name => name.toUpperCase()[o.nameMatch](text.toUpperCase());
+    const where = o.slot === "-1" ? "" : ` in slot ${+o.slot + 1}`;
+
+    if (!slots.some(slot => Object.keys(gacha_db[slot]).some(name => gacha_db[slot][name] > 0 && matches(name)))) {
+      return { error: `No item${where} ${how} "${text}".` };
+    }
+
+    return {
+      spins: max,
+      target: `an item that ${how} "${text}"${where}`,
+      test: coupons => slots.find(slot => matches(coupons[slot].itemName)) ?? -1
+    };
+  },
+  /* showResults: true stays in the popup with the results view; false closes it so the machine plays the last spin */
+  async run(showResults) {
+    if (this.running) return;
+
+    const plan = this.readPlan();
+    const error = $(".marvel-sim__error");
+    if (plan.error) {
+      error.text(plan.error);
+      return;
+    }
+    error.text("");
+
+    this.running = true;
+    this.cancelled = false;
+    const actions = $(".marvel-sim__setup .marvel-sim__actions").addClass("running");
+    const btn = $(showResults ? "#btnViewResults" : "#btnRunSimulation").addClass("busy");
+    const label = btn.text();
+
+    const spins = [];
+    let hitSlot = -1;
+    while (spins.length < plan.spins && hitSlot < 0) {
+      const stop = Math.min(spins.length + this.chunkSize, plan.spins);
+      while (spins.length < stop && hitSlot < 0) {
+        const coupons = MarvelCustom.generateCoupons(false);
+        spins.push(coupons);
+        if (plan.test) hitSlot = plan.test(coupons);
+      }
+      btn.text(`Simulating… ${spins.length.toNumber()}`);
+      await new Promise(resolve => setTimeout(resolve, 0));
+
+      /* closing the popup mid-run throws the run away */
+      if (this.cancelled) {
+        this.running = false;
+        return;
+      }
+    }
+
+    this.running = false;
+    btn.removeClass("busy").text(label);
+    actions.removeClass("running");
+
+    MarvelCustom.recordSpins(spins);
+    this.pendingReveal = spins[spins.length - 1];
+
+    if (showResults) {
+      this.showResult(plan, spins.length, hitSlot);
+    } else {
+      this.close();
+    }
+  },
+  showResult(plan, count, hitSlot) {
+    const esc = this.escape;
+    const last = this.pendingReveal;
+    const plural = count === 1 ? "" : "s";
+
+    let summary;
+    if (!plan.test) {
+      summary = `Spun ${count.toNumber()} time${plural}`;
+    } else if (hitSlot >= 0) {
+      summary = `Got ${esc(last[hitSlot].itemName)} on spin ${count.toNumber()}!`;
+    } else {
+      summary = `No luck after ${count.toNumber()} spins`;
+    }
+
+    let stats = `${count.toNumber()} spin${plural} · ${MarvelCustom.calculateNx(count).toNumber()} NX`;
+    if (plan.test && hitSlot < 0) stats += ` · stopped looking for ${esc(plan.target)}`;
+
+    const items = last.map((coupon, slot) => `
+      <div class="marvel-machine-boxy marvel-machine-boxy--type3 marvel-sim__item${slot === hitSlot ? " is-target" : ""}">
+        <div class="marvel-machine-boxy__inner-wrapper">
+          <div class="marvel-sim__item-image" data-item-image="${esc(coupon.itemImageName)}"></div>
+          <div class="marvel-sim__item-name">${esc(coupon.itemName)}</div>
+          <div class="marvel-sim__item-chance">Slot ${slot + 1} · ${gacha_db[slot][coupon.itemName]}%</div>
+        </div>
+      </div>
+    `).join("");
+
+    $(".marvel-sim__summary").html(summary);
+    $(".marvel-sim__stats").html(stats);
+    $(".marvel-sim__items").html(items);
+    MarvelCustom.applyItemImages(".marvel-sim__items");
+
+    $(".marvel-sim__setup").addClass("hidden");
+    $(".marvel-sim__done").removeClass("hidden");
+  },
+  escape(text) {
+    return String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+};
 
 //TEST
 if (1 == 0) {
